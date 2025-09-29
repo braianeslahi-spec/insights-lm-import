@@ -5,6 +5,15 @@ import type { Database } from './types';
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
+if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+  throw new Error(
+    'Missing Supabase environment variables. Please create a .env file in your project root with:\n' +
+    'VITE_SUPABASE_URL=your_supabase_project_url\n' +
+    'VITE_SUPABASE_ANON_KEY=your_supabase_anon_key\n\n' +
+    'You can find these values in your Supabase project dashboard under Settings → API'
+  );
+}
+
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
 
